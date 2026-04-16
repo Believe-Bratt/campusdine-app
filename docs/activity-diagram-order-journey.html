@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Journey Activity Diagram - Campus Dine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(180deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            background: white;
+            padding: 25px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header-icon {
+            font-size: 2rem;
+            color: #e74c3c;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+        
+        .download-btn i {
+            margin-right: 8px;
+        }
+        
+        .diagram-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #dcdcdc;
+        }
+        
+        .flow-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #2c3e50;
+        }
+        
+        .legend-color {
+            width: 24px;
+            height: 16px;
+            border-radius: 3px;
+            border: 1px solid #333;
+        }
+        
+        .legend-color.customer { background: #3498db; }
+        .legend-color.cart { background: #9b59b6; }
+        .legend-color.checkout { background: #e67e22; }
+        .legend-color.payment { background: #1abc9c; }
+        .legend-color.vendor { background: #e74c3c; }
+        .legend-color.delivery { background: #f39c12; }
+        .legend-color.review { background: #16a085; }
+        
+        svg {
+            width: 100%;
+            height: auto;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #5a6c7d;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .academic-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #2c3e50;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #5a6c7d;
+        }
+        
+        .academic-note i {
+            margin-right: 8px;
+            color: #2c3e50;
+        }
+        
+        @media print {
+            .download-btn { display: none; }
+            body { background: white; }
+            .diagram-container { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="downloadDiagram()">
+        <i class="fas fa-download"></i> Download as Image
+    </button>
+    
+    <div class="container" id="diagram-container">
+        <header>
+            <div class="header-content">
+                <i class="fas fa-utensils header-icon"></i>
+                <div>
+                    <h1>Campus Dine: Food Order and Delivery Activity Diagram</h1>
+                    <p class="subtitle">Complete Journey from App Opening to Food Delivery</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="diagram-container">
+            <div class="flow-legend">
+                <div class="legend-item">
+                    <div class="legend-color customer"></div>
+                    <span><i class="fas fa-user"></i> Customer Actions</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color cart"></div>
+                    <span><i class="fas fa-shopping-cart"></i> Cart Management</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color checkout"></div>
+                    <span><i class="fas fa-clipboard-check"></i> Checkout Process</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color payment"></div>
+                    <span><i class="fas fa-money-bill-wave"></i> Payment on Delivery</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color vendor"></div>
+                    <span><i class="fas fa-store"></i> Vendor Actions</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color delivery"></div>
+                    <span><i class="fas fa-motorcycle"></i> Delivery</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color review"></div>
+                    <span><i class="fas fa-star"></i> Review & Feedback</span>
+                </div>
+            </div>
+            
+            <!-- SVG Activity Diagram -->
+            <svg viewBox="0 0 1000 1550" xmlns="http://www.w3.org/2000/svg">
+                <!-- Definitions -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50"/>
+                    </marker>
+                </defs>
+                
+                <!-- ==================== PHASE 1: APP START & LOGIN ==================== -->
+                
+                <!-- Start Circle -->
+                <circle cx="500" y="40" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="45" text-anchor="middle" fill="white" font-size="14">&#xf3fb;</text>
+                
+                <text x="500" y="20" text-anchor="middle" fill="#2c3e50" font-size="11" font-weight="bold">START</text>
+                
+                <!-- Arrow to Login Decision -->
+                <line x1="500" y1="65" x2="500" y2="90" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Login Decision Diamond -->
+                <polygon points="500,95 560,125 500,155 440,125" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="130" text-anchor="middle" fill="white" font-size="11" font-weight="bold">User Logged In?</text>
+                
+                <!-- Branch Labels -->
+                <text x="420" y="120" fill="#666" font-size="10">No</text>
+                <text x="580" y="120" fill="#666" font-size="10">Yes</text>
+                
+                <!-- No - Login Path -->
+                <path d="M440 125 L350 125 L350 170" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                <rect x="280" y="170" width="140" height="45" rx="5" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="350" y="195" text-anchor="middle" fill="white" font-size="11">&#xf2f5; Login / Register</text>
+                
+                <!-- Login back to flow -->
+                <path d="M350 215 L350 260 L450 260 L450 275" stroke="#2c3e50" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                
+                <!-- Yes - Browse Menu -->
+                <line x1="500" y1="155" x2="500" y2="180" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Browse Menu -->
+                <rect x="400" y="180" width="200" height="45" rx="5" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="208" text-anchor="middle" fill="white" font-size="12">&#xf002; Browse Menu</text>
+                <text x="500" y="222" text-anchor="middle" fill="white" font-size="9">(by Vendor / Category)</text>
+                
+                <!-- Arrow -->
+                <line x1="500" y1="225" x2="500" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 2: ITEM SELECTION ==================== -->
+                
+                <!-- View Item Details -->
+                <rect x="400" y="255" width="200" height="40" rx="5" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="280" text-anchor="middle" fill="white" font-size="11">&#xf05a; View Item Details</text>
+                
+                <line x1="500" y1="295" x2="500" y2="320" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Add to Cart -->
+                <rect x="400" y="325" width="200" height="40" rx="5" fill="#9b59b6" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="350" text-anchor="middle" fill="white" font-size="11">&#xf217; Add to Cart</text>
+                
+                <line x1="500" y1="365" x2="500" y2="390" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Adjust Quantity -->
+                <rect x="400" y="395" width="200" height="40" rx="5" fill="#9b59b6" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="420" text-anchor="middle" fill="white" font-size="11">&#xf1de; Adjust Quantity</text>
+                
+                <line x1="500" y1="435" x2="500" y2="460" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 3: CART & CHECKOUT ==================== -->
+                
+                <!-- View Cart -->
+                <rect x="400" y="465" width="200" height="40" rx="5" fill="#9b59b6" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="490" text-anchor="middle" fill="white" font-size="11">&#xf291; View Cart</text>
+                
+                <!-- Continue Shopping Decision -->
+                <line x1="500" y1="505" x2="500" y2="530" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <polygon points="500,535 560,565 500,595 440,565" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="570" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Continue Shopping?</text>
+                
+                <!-- Branch Labels -->
+                <text x="420" y="560" fill="#666" font-size="10">Yes</text>
+                <text x="580" y="560" fill="#666" font-size="10">No</text>
+                
+                <!-- Yes - Loop back -->
+                <path d="M440 565 L350 565 L350 205 L400 205" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+                <text x="340" y="380" fill="#666" font-size="9" transform="rotate(-90,340,380)">Continue Shopping</text>
+                
+                <!-- No - Proceed to Checkout -->
+                <line x1="500" y1="595" x2="500" y2="620" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Proceed to Checkout -->
+                <rect x="400" y="625" width="200" height="40" rx="5" fill="#e67e22" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="650" text-anchor="middle" fill="white" font-size="11">&#xf46d; Proceed to Checkout</text>
+                
+                <line x1="500" y1="665" x2="500" y2="690" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Confirm Order Details -->
+                <rect x="400" y="695" width="200" height="40" rx="5" fill="#e67e22" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="720" text-anchor="middle" fill="white" font-size="11">&#xf560; Confirm Order Details</text>
+                
+                <line x1="500" y1="735" x2="500" y2="760" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Select Delivery Address -->
+                <rect x="400" y="765" width="200" height="40" rx="5" fill="#e67e22" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="790" text-anchor="middle" fill="white" font-size="11">&#xf3c5; Select Delivery Address</text>
+                
+                <line x1="500" y1="805" x2="500" y2="830" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 4: PAYMENT ON DELIVERY ==================== -->
+                
+                <!-- Payment Method Selection -->
+                <rect x="400" y="835" width="200" height="40" rx="5" fill="#1abc9c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="860" text-anchor="middle" fill="white" font-size="11">&#xf53d; Payment on Delivery</text>
+                
+                <line x1="500" y1="875" x2="500" y2="900" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Order Confirmation -->
+                <rect x="400" y="905" width="200" height="40" rx="5" fill="#1abc9c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="930" text-anchor="middle" fill="white" font-size="11">&#xf26d; Order Confirmed</text>
+                
+                <line x1="500" y1="945" x2="500" y2="970" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 5: VENDOR PROCESSING ==================== -->
+                
+                <!-- Vendor Receives Notification -->
+                <rect x="400" y="975" width="200" height="40" rx="5" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1000" text-anchor="middle" fill="white" font-size="11">&#xf0f3; Vendor Receives Order</text>
+                
+                <line x1="500" y1="1015" x2="500" y2="1040" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Vendor Accepts Decision -->
+                <polygon points="500,1045 560,1075 500,1105 440,1075" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1080" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Vendor Accepts?</text>
+                
+                <text x="420" y="1070" fill="#666" font-size="10">No</text>
+                <text x="580" y="1070" fill="#666" font-size="10">Yes</text>
+                
+                <!-- No - Order Cancelled -->
+                <path d="M560 1075 L650 1075 L650 1125" stroke="#c0392b" stroke-width="2" fill="none"/>
+                <rect x="600" y="1125" width="100" height="40" rx="5" fill="#c0392b" stroke="#2c3e50" stroke-width="2"/>
+                <text x="650" y="1150" text-anchor="middle" fill="white" font-size="10">&#xf057; Order Cancelled</text>
+                
+                <!-- Yes - Food Being Prepared -->
+                <line x1="500" y1="1105" x2="500" y2="1130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <rect x="400" y="1135" width="200" height="40" rx="5" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1160" text-anchor="middle" fill="white" font-size="11">&#xf2e7; Food Being Prepared</text>
+                
+                <line x1="500" y1="1175" x2="500" y2="1200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 6: DELIVERY ==================== -->
+                
+                <!-- Delivery Person Assigned -->
+                <rect x="400" y="1205" width="200" height="40" rx="5" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1230" text-anchor="middle" fill="white" font-size="11">&#xf234; Driver Assigned</text>
+                
+                <line x1="500" y1="1245" x2="500" y2="1270" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Order Picked Up -->
+                <rect x="400" y="1275" width="200" height="40" rx="5" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1300" text-anchor="middle" fill="white" font-size="11">&#xf49e; Order Picked Up</text>
+                
+                <line x1="500" y1="1315" x2="500" y2="1340" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Out for Delivery -->
+                <rect x="400" y="1345" width="200" height="40" rx="5" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1370" text-anchor="middle" fill="white" font-size="11">&#xf0d1; Out for Delivery</text>
+                
+                <line x1="500" y1="1385" x2="500" y2="1410" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Order Delivered -->
+                <rect x="400" y="1415" width="200" height="40" rx="5" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1440" text-anchor="middle" fill="white" font-size="11">&#xf560; Order Delivered</text>
+                
+                <line x1="500" y1="1455" x2="500" y2="1480" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- ==================== PHASE 7: PAYMENT & REVIEW ==================== -->
+                
+                <!-- Customer Pays on Delivery -->
+                <rect x="400" y="1485" width="200" height="40" rx="5" fill="#1abc9c" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1510" text-anchor="middle" fill="white" font-size="11">&#xf53d; Pay on Delivery</text>
+                
+                <line x1="500" y1="1525" x2="500" y2="1550" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Confirm Receipt -->
+                <rect x="400" y="1565" width="200" height="40" rx="5" fill="#16a085" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1590" text-anchor="middle" fill="white" font-size="11">&#xf46a; Confirm Receipt</text>
+                
+                <line x1="500" y1="1605" x2="500" y2="1630" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- Rate and Review -->
+                <rect x="400" y="1635" width="200" height="40" rx="5" fill="#16a085" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1660" text-anchor="middle" fill="white" font-size="11">&#xf5c0; Rate & Review</text>
+                
+                <line x1="500" y1="1675" x2="500" y2="1700" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                
+                <!-- End Circle -->
+                <circle cx="500" y="1735" r="25" fill="#16a085" stroke="#2c3e50" stroke-width="2"/>
+                <text x="500" y="1740" text-anchor="middle" fill="white" font-size="14">&#xf11e;</text>
+                <text x="500" y="1775" text-anchor="middle" fill="#2c3e50" font-size="11" font-weight="bold">END</text>
+                
+                <!-- ==================== SIDEBAR: ALTERNATIVE FLOWS ==================== -->
+                
+                <rect x="50" y="250" width="160" height="280" rx="5" fill="#f8f9fa" stroke="#2c3e50" stroke-width="1"/>
+                <text x="130" y="270" text-anchor="middle" fill="#2c3e50" font-size="11" font-weight="bold">Alternative Flows</text>
+                <line x1="60" y1="285" x2="200" y2="285" stroke="#bdc3c7" stroke-width="1"/>
+                
+                <text x="60" y="310" fill="#2c3e50" font-size="9">&#xf004; Add to Favorites</text>
+                <text x="60" y="330" fill="#2c3e50" font-size="9">&#xf02b; Apply Promo Code</text>
+                <text x="60" y="350" fill="#2c3e50" font-size="9">&#xf075; Special Instructions</text>
+                <text x="60" y="375" fill="#2c3e50" font-size="9">&#xf5ba; Real-time Tracking</text>
+                <text x="60" y="400" fill="#2c3e50" font-size="9">&#xf1da; Order History</text>
+                <text x="60" y="425" fill="#2c3e50" font-size="9">&#xf01e; Reorder Previous</text>
+                <text x="60" y="450" fill="#2c3e50" font-size="9">&#xf0e0; Push Notifications</text>
+                <text x="60" y="475" fill="#2c3e50" font-size="9">&#xf4ad; In-app Chat</text>
+                <text x="60" y="500" fill="#2c3e50" font-size="9">&#xf017; Estimated Time</text>
+                
+                <!-- ==================== SIDEBAR: DECISION POINTS ==================== -->
+                
+                <rect x="790" y="250" width="160" height="200" rx="5" fill="#f8f9fa" stroke="#2c3e50" stroke-width="1"/>
+                <text x="870" y="270" text-anchor="middle" fill="#2c3e50" font-size="11" font-weight="bold">Decision Points</text>
+                <line x1="800" y1="285" x2="940" y2="285" stroke="#bdc3c7" stroke-width="1"/>
+                
+                <polygon points="810,310 820,320 810,330 800,320" fill="#f39c12" stroke="#2c3e50"/>
+                <text x="830" y="323" fill="#2c3e50" font-size="9">Login Required</text>
+                
+                <polygon points="810,350 820,360 810,370 800,360" fill="#f39c12" stroke="#2c3e50"/>
+                <text x="830" y="363" fill="#2c3e50" font-size="9">Continue Shopping?</text>
+                
+                <polygon points="810,390 820,400 810,410 800,400" fill="#f39c12" stroke="#2c3e50"/>
+                <text x="830" y="403" fill="#2c3e50" font-size="9">Vendor Accepts?</text>
+                
+                <polygon points="810,430 820,440 810,450 800,440" fill="#f39c12" stroke="#2c3e50"/>
+                <text x="830" y="443" fill="#2c3e50" font-size="9">Order Delivered?</text>
+                
+                <!-- ==================== SIDEBAR: STATUS LEGEND ==================== -->
+                
+                <rect x="790" y="480" width="160" height="180" rx="5" fill="#f8f9fa" stroke="#2c3e50" stroke-width="1"/>
+                <text x="870" y="500" text-anchor="middle" fill="#2c3e50" font-size="11" font-weight="bold">Order Status</text>
+                <line x1="800" y1="515" x2="940" y2="515" stroke="#bdc3c7" stroke-width="1"/>
+                
+                <text x="800" y="540" fill="#7f8c8d" font-size="9">&#xf017; Pending</text>
+                <text x="800" y="560" fill="#7f8c8d" font-size="9">&#xf021; Processing</text>
+                <text x="800" y="580" fill="#7f8c8d" font-size="9">&#xf00c; Confirmed</text>
+                <text x="800" y="600" fill="#7f8c8d" font-size="9">&#xf2e7; Preparing</text>
+                <text x="800" y="620" fill="#7f8c8d" font-size="9">&#xf0d1; Out for Delivery</text>
+                <text x="800" y="640" fill="#7f8c8d" font-size="9">&#xf560; Delivered</text>
+                
+                <!-- ==================== PHASE LABELS ==================== -->
+                
+                <!-- Phase 1 -->
+                <rect x="50" y="80" width="140" height="25" rx="3" fill="#3498db" opacity="0.9"/>
+                <text x="120" y="97" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 1: Login</text>
+                
+                <!-- Phase 2 -->
+                <rect x="50" y="320" width="140" height="25" rx="3" fill="#3498db" opacity="0.9"/>
+                <text x="120" y="337" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 2: Selection</text>
+                
+                <!-- Phase 3 -->
+                <rect x="50" y="530" width="140" height="25" rx="3" fill="#9b59b6" opacity="0.9"/>
+                <text x="120" y="547" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 3: Cart</text>
+                
+                <!-- Phase 4 -->
+                <rect x="50" y="880" width="140" height="25" rx="3" fill="#e67e22" opacity="0.9"/>
+                <text x="120" y="897" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 4: Checkout</text>
+                
+                <!-- Phase 5 -->
+                <rect x="50" y="1040" width="140" height="25" rx="3" fill="#1abc9c" opacity="0.9"/>
+                <text x="120" y="1057" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 5: Payment</text>
+                
+                <!-- Phase 6 -->
+                <rect x="50" y="1210" width="140" height="25" rx="3" fill="#e74c3c" opacity="0.9"/>
+                <text x="120" y="1227" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 6: Vendor</text>
+                
+                <!-- Phase 7 -->
+                <rect x="50" y="1290" width="140" height="25" rx="3" fill="#f39c12" opacity="0.9"/>
+                <text x="120" y="1307" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 7: Delivery</text>
+                
+                <!-- Phase 8 -->
+                <rect x="50" y="1570" width="140" height="25" rx="3" fill="#16a085" opacity="0.9"/>
+                <text x="120" y="1587" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Phase 8: Review</text>
+            </svg>
+        </div>
+        
+        <div class="academic-note">
+            <i class="fas fa-info-circle"></i>
+            <strong>Academic Note:</strong> This activity diagram illustrates the complete workflow of the Campus Dine food delivery platform. 
+            The system implements a "Payment on Delivery" model where students pay cash or card when receiving their order, 
+            rather than making online payments during checkout. This model is particularly suitable for campus delivery services 
+            where students may prefer to pay upon receipt.
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-graduation-cap"></i> Campus Dine - Food Delivery Platform | Activity Diagram | Academic Documentation</p>
+        </div>
+    </div>
+    
+    <script>
+        function downloadDiagram() {
+            const element = document.getElementById('diagram-container');
+            const btn = document.querySelector('.download-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            btn.disabled = true;
+            
+            html2canvas(element, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Campus_Dine_Order_Journey_Diagram.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                btn.innerHTML = '<i class="fas fa-download"></i> Download as Image';
+                btn.disabled = false;
+            }).catch(err => {
+                console.error('Error generating image:', err);
+                alert('Error generating image. Please try again.');
+                btn.innerHTML = '<i class="fas fa-download"></i> Download as Image';
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
